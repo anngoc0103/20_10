@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Món quà nhỏ gửi đến em 💌</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #cbb4d4, #eac1f9);
+    font-family: 'Helvetica Neue', sans-serif;
+    color: #4b2c5e;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 80px;
+    font-size: 2em;
+    font-weight: 600;
+    animation: fadeIn 3s ease-in-out;
+  }
+
+  p {
+    width: 80%;
+    margin: 20px auto;
+    font-size: 1.1em;
+    line-height: 1.6;
+    animation: fadeIn 4s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  .petal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url('https://cdn.pixabay.com/photo/2017/07/27/20/53/hydrangea-2549495_1280.png');
+    background-size: cover;
+    opacity: 0.8;
+    border-radius: 50%;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) translateX(20vw) rotate(360deg); opacity: 0.6; }
+  }
+
+  #musicControl {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(255,255,255,0.7);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5em;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<h1>💌 Món quà nhỏ gửi đến em 💌</h1>
+<p>
+Nhân ngày <b>20/10</b>, chúc em luôn rạng rỡ như những đóa <b>cẩm tú cầu</b> — dịu dàng, tinh tế và đầy sức sống.<br><br>
+Mong mọi điều tốt đẹp nhất luôn tìm đến với em: niềm vui, hạnh phúc và thật nhiều yêu thương mỗi ngày.<br><br>
+Cảm ơn em vì đã luôn là một phần thật xinh đẹp trong cuộc sống này 💖
+</p>
+
+<audio id="bgm" autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/30/audio_6e1a93d63b.mp3" type="audio/mpeg">
+</audio>
+<button id="musicControl" onclick="toggleMusic()">🎵</button>
+
+<script>
+  // Tạo hiệu ứng hoa rơi
+  const numPetals = 20;
+  for (let i = 0; i < numPetals; i++) {
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = 10 + Math.random() * 10 + 's';
+    petal.style.animationDelay = Math.random() * 10 + 's';
+    document.body.appendChild(petal);
+  }
+
+  // Điều khiển nhạc
+  const bgm = document.getElementById('bgm');
+  function toggleMusic() {
+    if (bgm.paused) {
+      bgm.play();
+    } else {
+      bgm.pause();
+    }
+  }
+</script>
+</body>
+</html>
